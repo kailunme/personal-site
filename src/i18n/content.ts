@@ -55,6 +55,8 @@ export interface Update {
 export interface VisitorContent {
   /** BCP 47 locale used for country names and number formatting. */
   locale: string;
+  /** Label for the all-time visit count under the map (visits, not unique people). */
+  visitorsLabel: string;
   totalLabel: string;
   todayLabel: string;
   youLabel: string;
@@ -323,6 +325,7 @@ export const sidebar: Record<Locale, SidebarContent> = {
 export const visitors: Record<Locale, VisitorContent> = {
   en: {
     locale: 'en',
+    visitorsLabel: 'visits',
     totalLabel: 'total',
     todayLabel: 'today',
     youLabel: 'you are here',
@@ -332,6 +335,7 @@ export const visitors: Record<Locale, VisitorContent> = {
   },
   zh: {
     locale: 'zh-Hans',
+    visitorsLabel: '访问量',
     totalLabel: '累计',
     todayLabel: '今日',
     youLabel: '你在这里',
@@ -341,6 +345,7 @@ export const visitors: Record<Locale, VisitorContent> = {
   },
   ja: {
     locale: 'ja',
+    visitorsLabel: '訪問数',
     totalLabel: '累計',
     todayLabel: '本日',
     youLabel: '現在地',

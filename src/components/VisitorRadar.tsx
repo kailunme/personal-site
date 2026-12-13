@@ -185,16 +185,12 @@ export default function VisitorRadar({ content }: Props) {
         {state.status === 'ready' ? (
           <>
             <span className="radar-status-stat">
-              <span className="radar-status-label"><MixedText text={content.totalLabel} /></span>
-              <span className="radar-status-value"><MixedText text={formatCount(state.stats.total)} /></span>
+              <span className="radar-status-label"><MixedText text={content.visitorsLabel} /></span>
+              <span className="radar-status-total"><MixedText text={formatCount(state.stats.total)} /></span>
             </span>
             <span className="radar-status-stat">
               <span className="radar-status-label"><MixedText text={content.todayLabel} /></span>
-              <span className="radar-status-value"><MixedText text={formatCount(state.stats.today)} /></span>
-            </span>
-            <span className="radar-status-you">
-              <span className="radar-status-ring" aria-hidden="true" />
-              <span className="radar-status-place"><MixedText text={`${content.youLabel} · ${nameOf(state.stats.visitor)}`} /></span>
+              <span className="radar-status-delta"><MixedText text={`+${formatCount(state.stats.today)}`} /></span>
             </span>
           </>
         ) : (

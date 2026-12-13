@@ -735,7 +735,7 @@ a:hover { color: var(--ua-link-hover); }
    toolbar 38 + body padding 22 + screen 104 + LCD 9+38 + caption 8+16 + borders 2. */
 :root {
   --radar-screen-height: 104px;
-  --radar-panel-height: 191px;
+  --radar-panel-height: 192px;
 }
 
 .radar-stage { position: relative; }
@@ -922,16 +922,16 @@ a:hover { color: var(--ua-link-hover); }
   line-height: 1.4;
 }
 
-/* One status line under the map: total · today, then where this visitor is */
+/* One status line under the map: visitors + the all-time total as the main figure,
+   then today's count as a light blue increment */
 .radar-status {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   justify-content: center;
-  gap: 8px;
-  height: 16px;
-  margin-top: 9px;
-  font-size: 10px;
-  line-height: 16px;
+  gap: 16px;
+  height: 18px;
+  margin-top: 8px;
+  line-height: 18px;
   color: var(--ua-text-muted-light);
   white-space: nowrap;
   overflow: hidden;
@@ -939,37 +939,25 @@ a:hover { color: var(--ua-link-hover); }
 .radar-status-stat {
   display: inline-flex;
   align-items: baseline;
-  gap: 4px;
+  gap: 6px;
   flex-shrink: 0;
 }
+/* One size throughout, matching the UPDATES body text; colour carries the hierarchy */
+.radar-status-label,
+.radar-status-total,
+.radar-status-delta {
+  font-family: var(--font-body);
+  font-size: 13px;
+}
 .radar-status-label {
-  font-size: 9px;
   letter-spacing: 0.5px;
   text-transform: uppercase;
 }
-.radar-status-value {
-  font-size: 11px;
+.radar-status-total {
   color: var(--ua-text-muted);
 }
-.radar-status-you {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  min-width: 0;
-  padding-left: 8px;
-  border-left: 1px solid rgba(190,210,230,0.7);
-}
-.radar-status-place {
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.radar-status-ring {
-  width: 7px;
-  height: 7px;
-  flex-shrink: 0;
-  border-radius: 50%;
-  border: 1px solid #4a8fd4;
-  box-shadow: 0 0 4px rgba(106,171,240,0.6);
+.radar-status-delta {
+  color: var(--ua-link-hover);
 }
 
 @keyframes radar-sweep {
