@@ -15,7 +15,11 @@ Built with Astro (Islands architecture) and deployed on Cloudflare Workers.
 - `npm run build` — Production build
 - `npm run check` — astro check + tsc
 - `npm test` — `node --test tests/*.test.mjs`; single file: `node --test tests/backgroundVideo.test.mjs`
-- Deploy: `npm run build` then `npx wrangler deploy`, then `npm run db:migrate` whenever `migrations/` changes.
+- Deploy: pushing to `master` deploys automatically. The GitHub repo is connected to Cloudflare Workers Builds
+  (the "Workers Builds: personal-site" check on each commit), which builds and runs `wrangler deploy` in about a
+  minute. No manual deploy is needed. The one manual step is `npm run db:migrate` whenever `migrations/` changes,
+  because Workers Builds does not apply D1 migrations. `npm run build && npx wrangler deploy` still works for a
+  manual deploy, but is redundant after a push.
   Wrangler serves `./dist` as static assets; only `/api/*` runs `worker/index.ts` (`run_worker_first`). No SSR.
   The D1 database `personal-site-visitors` has no `database_id` in `wrangler.jsonc`: Wrangler provisions it on deploy.
 - `npm run dev:worker` — build, migrate the local D1, then `wrangler dev` (needed to exercise `/api/*`;
