@@ -951,7 +951,7 @@ a:hover { color: var(--ua-link-hover); }
 }
 .radar-status-label {
   letter-spacing: 0.5px;
-  text-transform: uppercase;
+  text-transform: capitalize;
 }
 .radar-status-total {
   color: var(--ua-text-muted);
