@@ -55,12 +55,9 @@ export interface Update {
 export interface VisitorContent {
   /** BCP 47 locale used for country names and number formatting. */
   locale: string;
-  title: string;
   totalLabel: string;
   todayLabel: string;
-  topLabel: string;
-  fromPrefix: string;
-  fromSuffix: string;
+  youLabel: string;
   unknownRegion: string;
   loading: string;
   unavailable: string;
@@ -70,10 +67,7 @@ export interface SidebarContent {
   nowPlayingTitle: string;
   nowPlayingArtist: string;
   listeningLabel: string;
-  statsTitle: string;
   buttonTitle: string;
-  stats: { label: string; value: string }[];
-  visitors: VisitorContent;
 }
 
 export const linksData: Record<Locale, LinksContent> = {
@@ -310,72 +304,48 @@ export const sidebar: Record<Locale, SidebarContent> = {
     nowPlayingTitle: 'Habanera (Techno Edit)',
     nowPlayingArtist: 'Yelle',
     listeningLabel: 'listening',
-    statsTitle: 'STATS',
     buttonTitle: 'CREDITS',
-    stats: [
-      { label: 'Created',    value: 'Jul 2024' },
-      { label: 'Updated',    value: 'Jul 2026' },
-      { label: 'Powered by', value: 'Astro 7' },
-    ],
-    visitors: {
-      locale: 'en',
-      title: 'VISITORS',
-      totalLabel: 'Total visitors',
-      todayLabel: 'Today',
-      topLabel: 'top regions',
-      fromPrefix: 'visiting from',
-      fromSuffix: '',
-      unknownRegion: 'Unknown',
-      loading: 'loading…',
-      unavailable: 'stats offline',
-    },
   },
   zh: {
     nowPlayingTitle: 'Habanera (Techno Edit)',
     nowPlayingArtist: 'Yelle',
     listeningLabel: '正在播放',
-    statsTitle: 'STATS',
     buttonTitle: 'CREDITS',
-    stats: [
-      { label: '创建时间', value: '2024年7月' },
-      { label: '更新时间', value: '2026年7月' },
-      { label: '技术栈',   value: 'Astro 7' },
-    ],
-    visitors: {
-      locale: 'zh-Hans',
-      title: 'VISITORS',
-      totalLabel: '累计访客',
-      todayLabel: '今日访客',
-      topLabel: '访客来源',
-      fromPrefix: '你正从',
-      fromSuffix: '访问',
-      unknownRegion: '未知地区',
-      loading: '读取中…',
-      unavailable: '统计暂不可用',
-    },
   },
   ja: {
     nowPlayingTitle: 'Habanera (Techno Edit)',
     nowPlayingArtist: 'Yelle',
     listeningLabel: '再生中',
-    statsTitle: 'STATS',
     buttonTitle: 'CREDITS',
-    stats: [
-      { label: '作成日',   value: '2024年7月' },
-      { label: '更新日',   value: '2026年7月' },
-      { label: '使用技術', value: 'Astro 7' },
-    ],
-    visitors: {
-      locale: 'ja',
-      title: 'VISITORS',
-      totalLabel: '累計訪問者',
-      todayLabel: '本日の訪問者',
-      topLabel: 'アクセス元',
-      fromPrefix: '',
-      fromSuffix: 'からアクセス中',
-      unknownRegion: '不明な地域',
-      loading: '読み込み中…',
-      unavailable: '統計を取得できません',
-    },
+  },
+};
+
+export const visitors: Record<Locale, VisitorContent> = {
+  en: {
+    locale: 'en',
+    totalLabel: 'total',
+    todayLabel: 'today',
+    youLabel: 'you are here',
+    unknownRegion: 'Unknown',
+    loading: 'scanning…',
+    unavailable: 'radar offline',
+  },
+  zh: {
+    locale: 'zh-Hans',
+    totalLabel: '累计',
+    todayLabel: '今日',
+    youLabel: '你在这里',
+    unknownRegion: '未知地区',
+    loading: '扫描中…',
+    unavailable: '雷达暂时离线',
+  },
+  ja: {
+    locale: 'ja',
+    totalLabel: '累計',
+    todayLabel: '本日',
+    youLabel: '現在地',
+    unknownRegion: '不明な地域',
+    loading: 'スキャン中…',
+    unavailable: 'レーダーはオフラインです',
   },
 };

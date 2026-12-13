@@ -1,5 +1,6 @@
 // Cloudflare Worker for /api/* only. wrangler.jsonc sets run_worker_first to
-// ["/api/*"], so every other path is served straight from ./dist as static assets.
+// ["/api/*"], so every other path is served straight from ./dist as static assets;
+// the Worker only sees those paths when no asset matches, and answers a plain 404.
 import {
   isLikelyBot,
   isSameOrigin,
@@ -50,21 +51,21 @@ function recordStatements(db: D1Database, day: string, country: string): D1Prepa
   ];
 }
 
-function readStatements(db: D1Database, day: string): D1PreparedStatement[] {
-  return [
-    db.prepare('SELECT country, visits FROM country_totals'),
-    db.prepare('SELECT COALESCE(SUM(visits), 0) AS visits FROM daily_country_visits WHERE day = ?1').bind(day),
-  ];
+// One row per country: all-time visits plus today's, looked up by primary key.
+function readStatement(db: D1Database, day: string): D1PreparedStatement {
+  return db.prepare(
+    `SELECT t.country AS country, t.visits AS visits, COALESCE(d.visits, 0) AS today
+     FROM country_totals AS t
+     LEFT JOIN daily_country_visits AS d ON d.day = ?1 AND d.country = t.country`,
+  ).bind(day);
 }
 
 // D1 runs a batch as one transaction, so recording and reading take one round trip.
 async function visitorStats(db: D1Database, day: string, visitor: string, record: boolean): Promise<VisitorStats> {
-  const statements = [...(record ? recordStatements(db, day, visitor) : []), ...readStatements(db, day)];
+  const statements = [...(record ? recordStatements(db, day, visitor) : []), readStatement(db, day)];
   const results = await db.batch(statements);
-  const [countryRows, todayRows] = results.slice(-2);
-  const { total, top } = summarizeCountries(countryRows.results as CountryVisits[]);
-  const today = (todayRows.results[0] as { visits: number } | undefined)?.visits ?? 0;
-  return { total, today, top, visitor };
+  const rows = (results.at(-1)?.results ?? []) as CountryVisits[];
+  return { ...summarizeCountries(rows), visitor };
 }
 
 async function handleApi(request: CfRequest, env: Env, url: URL): Promise<Response> {
@@ -86,6 +87,9 @@ async function handleApi(request: CfRequest, env: Env, url: URL): Promise<Respon
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
+    if (!url.pathname.startsWith('/api/')) {
+      return new Response('Not found', { status: 404, headers: { 'content-type': 'text/plain; charset=utf-8' } });
+    }
     try {
       return await handleApi(request as CfRequest, env, url);
     } catch (error) {

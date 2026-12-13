@@ -5,8 +5,9 @@ import MainContent from '../../components/MainContent.astro';
 import UpdatesWindow from '../../components/UpdatesWindow.astro';
 import RightSidebar from '../../components/RightSidebar.astro';
 import ControlPanel from '../../components/ControlPanel.astro';
+import RadarPanel from '../../components/RadarPanel.astro';
 import { pageTransition } from '../../lib/pageTransitions';
-import { nav, main, updates, sidebar } from '../../i18n/content';
+import { nav, main, updates, sidebar, visitors } from '../../i18n/content';
 ---
 
 <Layout lang="zh">
@@ -25,8 +26,10 @@ import { nav, main, updates, sidebar } from '../../i18n/content';
       <MainContent content={main.zh} />
     </div>
     <div class="col-right">
-      <UpdatesWindow content={updates.zh} />
-      <RightSidebar content={sidebar.zh} />
+      <RadarPanel content={visitors.zh} />
+      <RightSidebar content={sidebar.zh}>
+        <UpdatesWindow content={updates.zh} />
+      </RightSidebar>
     </div>
   </div>
 </Layout>

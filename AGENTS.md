@@ -40,12 +40,14 @@ src/
   components/       # .astro (static) + .tsx (React islands)
   i18n/             # content.ts — all locale strings and content types (Locale, NavContent, ...)
   layouts/          # Layout.astro — base HTML shell
-  lib/              # utils.ts (cn()), backgroundVideo.ts, pageTransitions.ts, mixedTypography.ts, visitorStats.ts
+  lib/              # utils.ts (cn()), backgroundVideo.ts, pageTransitions.ts, mixedTypography.ts, visitorStats.ts,
+                    #   worldMap.ts + worldDots.ts + countryCentroids.ts (visitor radar map)
   pages/            # index.astro, zh/index.astro, ja/index.astro, links.astro
   styles/           # globals.css + Tailwind tokens
 tests/              # node:test suites for src/lib
 worker/             # index.ts — Cloudflare Worker for /api/visit and /api/stats
 migrations/         # D1 schema (daily_country_visits, country_totals)
+scripts/            # generate-world-dots.mjs — regenerates src/lib/worldDots.ts
 public/
   audio/            # MP3s for iPod player
   fonts/            # Custom fonts (zpix, spaceage, BRAILLE1, etc.)
@@ -56,7 +58,7 @@ public/
 
 ## Key Patterns
 - **Static vs. interactive:** Most components are `.astro` files. Only components needing
-  client-side interactivity are `.tsx` React Islands: `iPodPlayer`, `SynthPanel`, `VisitorBoard`.
+  client-side interactivity are `.tsx` React Islands: `iPodPlayer`, `SynthPanel`, `VisitorRadar`.
   `MixedText.tsx` is rendered server-side (no `client:` directive) and is not an island.
 - **i18n:** All user-facing strings live in `src/i18n/content.ts`. Each locale page imports
   and passes the relevant content to components via props — no runtime locale detection.
@@ -84,7 +86,15 @@ public/
   `globals.css`) and applied via `transition:animate={pageTransition}` on `.site-grid`.
 
 ## Visitor Stats
-- `src/lib/visitorStats.ts` is shared by the Worker and the `VisitorBoard` island (right column, after STATS).
+- `src/lib/visitorStats.ts` is shared by the Worker and the `VisitorRadar` island. `RadarPanel.astro` is the first
+  panel of the right column on the three index pages (not on `/links`); copy lives in `visitors` in content.ts.
+  The panel keeps `overflow: visible` so the hover tooltip can rise past its edge.
+- Right column order is RADAR → NOW PLAYING → UPDATES → CREDITS: pages pass `UpdatesWindow` as the child of
+  `RightSidebar`, whose `<slot />` sits between the iPod and the credits panel.
+- The radar is a 64×24 equirectangular dot matrix. `worldDots.ts` is generated from Natural Earth 110m land
+  (`node scripts/generate-world-dots.mjs <land-110m.json>`; keep its grid in sync with `GRID` in `worldMap.ts`).
+  Markers sit at `countryCentroids.ts` centres; hover picks the nearest marker edge so HK/TW beside CN stay reachable.
+- `/api/stats` and `/api/visit` return `{ total, today, countries: [{ country, visits, today }], visitor }`.
 - The Layout script calls `loadVisitorStats()` once per full load, so a visit is counted on any entry page.
   Each browser POSTs `/api/visit` at most once per UTC day (localStorage `visitor-counted-day`); other loads
   GET `/api/stats`. Results are cached in memory for 60s, so ClientRouter page swaps don't refetch.

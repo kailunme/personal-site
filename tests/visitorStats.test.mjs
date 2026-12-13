@@ -16,6 +16,7 @@ async function loadModule() {
 }
 
 const lib = await loadModule();
+const SAMPLE = { total: 3, today: 1, countries: [{ country: 'JP', visits: 3, today: 1 }], visitor: 'JP' };
 
 const originals = Object.fromEntries(
   ['fetch', 'localStorage'].map(key => [key, Object.getOwnPropertyDescriptor(globalThis, key)]),
@@ -27,7 +28,7 @@ let respond;
 beforeEach(() => {
   storage = new Map();
   requests = [];
-  respond = () => new Response(JSON.stringify({ total: 3, today: 1, top: [{ country: 'JP', visits: 3 }], visitor: 'JP' }));
+  respond = () => new Response(JSON.stringify(SAMPLE));
   Object.defineProperties(globalThis, {
     localStorage: {
       configurable: true,
@@ -60,16 +61,17 @@ test('country codes outside ISO alpha-2 collapse to unknown', () => {
   assert.equal(lib.normalizeCountry(undefined), 'XX');
 });
 
-test('summaries total every country and rank the top ones', () => {
+test('summaries total every country and rank them by visits', () => {
   const rows = [
-    { country: 'US', visits: 2 },
-    { country: 'JP', visits: 5 },
-    { country: 'CN', visits: 5 },
-    { country: 'DE', visits: 1 },
+    { country: 'US', visits: 2, today: 0 },
+    { country: 'JP', visits: 5, today: 2 },
+    { country: 'CN', visits: 5, today: 1 },
+    { country: 'DE', visits: 1, today: 1 },
   ];
-  const { total, top } = lib.summarizeCountries(rows, 3);
+  const { total, today, countries } = lib.summarizeCountries(rows);
   assert.equal(total, 13);
-  assert.deepEqual(top.map(r => r.country), ['CN', 'JP', 'US']);
+  assert.equal(today, 4);
+  assert.deepEqual(countries.map(r => r.country), ['CN', 'JP', 'US', 'DE']);
 });
 
 test('crawlers and requests without a user agent are not counted', () => {
@@ -87,11 +89,12 @@ test('only same-origin posts may record a visit', () => {
 
 test('malformed API responses are rejected', () => {
   assert.equal(lib.parseVisitorStats(null), null);
-  assert.equal(lib.parseVisitorStats({ total: -1, today: 0, top: [] }), null);
-  assert.equal(lib.parseVisitorStats({ total: 1, today: 0, top: [{ country: 'JP', visits: '1' }] }), null);
+  assert.equal(lib.parseVisitorStats({ total: -1, today: 0, countries: [] }), null);
+  assert.equal(lib.parseVisitorStats({ total: 1, today: 0, countries: [{ country: 'JP', visits: '1', today: 0 }] }), null);
+  assert.equal(lib.parseVisitorStats({ total: 1, today: 0, countries: [{ country: 'JP', visits: 1 }] }), null);
   assert.deepEqual(
-    lib.parseVisitorStats({ total: 1, today: 1, top: [{ country: 'T1', visits: 1 }], visitor: 'JP' }),
-    { total: 1, today: 1, top: [{ country: 'XX', visits: 1 }], visitor: 'JP' },
+    lib.parseVisitorStats({ total: 1, today: 1, countries: [{ country: 'T1', visits: 1, today: 1 }], visitor: 'JP' }),
+    { total: 1, today: 1, countries: [{ country: 'XX', visits: 1, today: 1 }], visitor: 'JP' },
   );
 });
 
@@ -104,7 +107,9 @@ test('country names follow the page locale', () => {
 test('the first load of the day records a visit, later loads only read', async () => {
   const day = Date.UTC(2026, 11, 13, 12);
   const first = await loadModule();
-  assert.deepEqual(await first.loadVisitorStats(day), { total: 3, today: 1, top: [{ country: 'JP', visits: 3 }], visitor: 'JP' });
+  assert.equal(first.peekVisitorStats(), null);
+  assert.deepEqual(await first.loadVisitorStats(day), SAMPLE);
+  assert.deepEqual(first.peekVisitorStats(), SAMPLE);
   const second = await loadModule();
   await second.loadVisitorStats(day + 1000);
   const nextDay = await loadModule();
@@ -131,7 +136,7 @@ test('a failed request is not marked as counted and is retried', async () => {
   const now = Date.UTC(2026, 11, 13, 12);
   respond = () => new Response('oops', { status: 500 });
   assert.equal(await mod.loadVisitorStats(now), null);
-  respond = () => new Response(JSON.stringify({ total: 1, today: 1, top: [], visitor: 'XX' }));
+  respond = () => new Response(JSON.stringify({ total: 1, today: 1, countries: [], visitor: 'XX' }));
   assert.notEqual(await mod.loadVisitorStats(now + 1000), null);
   assert.deepEqual(requests.map(r => r.method), ['POST', 'POST']);
 });

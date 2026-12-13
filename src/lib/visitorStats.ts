@@ -2,17 +2,20 @@
 // Keep this file free of Astro/Vite-only imports so tests can load it directly.
 
 export const UNKNOWN_COUNTRY = 'XX';
-export const TOP_COUNTRY_LIMIT = 5;
 
 export interface CountryVisits {
   country: string;
+  /** All-time visits from this country. */
   visits: number;
+  /** Visits from this country on the current UTC day. */
+  today: number;
 }
 
 export interface VisitorStats {
   total: number;
   today: number;
-  top: CountryVisits[];
+  /** Every country seen so far, most visits first. */
+  countries: CountryVisits[];
   visitor: string;
 }
 
@@ -27,13 +30,11 @@ export function utcDay(date: Date): string {
 
 export function summarizeCountries(
   rows: CountryVisits[],
-  limit: number = TOP_COUNTRY_LIMIT,
-): { total: number; top: CountryVisits[] } {
+): { total: number; today: number; countries: CountryVisits[] } {
   const total = rows.reduce((sum, row) => sum + row.visits, 0);
-  const top = [...rows]
-    .sort((a, b) => b.visits - a.visits || a.country.localeCompare(b.country))
-    .slice(0, limit);
-  return { total, top };
+  const today = rows.reduce((sum, row) => sum + row.today, 0);
+  const countries = [...rows].sort((a, b) => b.visits - a.visits || a.country.localeCompare(b.country));
+  return { total, today, countries };
 }
 
 const BOT_PATTERN = /bot|crawl|spider|slurp|headless|lighthouse|facebookexternalhit|curl|wget|python-requests|httpclient/i;
@@ -57,17 +58,17 @@ function isCount(value: unknown): value is number {
 
 export function parseVisitorStats(data: unknown): VisitorStats | null {
   if (typeof data !== 'object' || data === null) return null;
-  const { total, today, top, visitor } = data as Record<string, unknown>;
-  if (!isCount(total) || !isCount(today) || !Array.isArray(top)) return null;
+  const { total, today, countries, visitor } = data as Record<string, unknown>;
+  if (!isCount(total) || !isCount(today) || !Array.isArray(countries)) return null;
 
   const rows: CountryVisits[] = [];
-  for (const row of top) {
+  for (const row of countries) {
     if (typeof row !== 'object' || row === null) return null;
-    const { country, visits } = row as Record<string, unknown>;
-    if (!isCount(visits)) return null;
-    rows.push({ country: normalizeCountry(country), visits });
+    const { country, visits, today: countryToday } = row as Record<string, unknown>;
+    if (!isCount(visits) || !isCount(countryToday)) return null;
+    rows.push({ country: normalizeCountry(country), visits, today: countryToday });
   }
-  return { total, today, top: rows, visitor: normalizeCountry(visitor) };
+  return { total, today, countries: rows, visitor: normalizeCountry(visitor) };
 }
 
 export function countryName(code: string, locale: string, unknownLabel: string): string {
@@ -85,6 +86,7 @@ const COUNTED_DAY_KEY = 'visitor-counted-day';
 const CACHE_MS = 60_000;
 
 let cached: { at: number; promise: Promise<VisitorStats | null> } | null = null;
+let latest: VisitorStats | null = null;
 
 export function shouldCountVisit(lastCountedDay: string | null, today: string): boolean {
   return lastCountedDay !== today;
@@ -116,10 +118,17 @@ async function requestStats(today: string): Promise<VisitorStats | null> {
     if (!response.ok) return null;
     const stats = parseVisitorStats(await response.json());
     if (stats && count) writeCountedDay(today);
+    if (stats) latest = stats;
     return stats;
   } catch {
     return null;
   }
+}
+
+// The last stats loaded in this page session, so a remounted island can draw
+// them before its first paint instead of flashing an empty state.
+export function peekVisitorStats(): VisitorStats | null {
+  return latest;
 }
 
 // Records today's visit on first call, then reuses the result across page swaps.

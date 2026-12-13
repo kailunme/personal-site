@@ -5,6 +5,7 @@ import MainContent from '../components/MainContent.astro';
 import UpdatesWindow from '../components/UpdatesWindow.astro';
 import RightSidebar from '../components/RightSidebar.astro';
 import ControlPanel from '../components/ControlPanel.astro';
+import RadarPanel from '../components/RadarPanel.astro';
 import { pageTransition } from '../lib/pageTransitions';
 ---
 
@@ -29,8 +30,10 @@ import { pageTransition } from '../lib/pageTransitions';
 
     <!-- RIGHT -->
     <div class="col-right">
-      <UpdatesWindow />
-      <RightSidebar />
+      <RadarPanel />
+      <RightSidebar>
+        <UpdatesWindow />
+      </RightSidebar>
     </div>
   </div>
 </Layout>

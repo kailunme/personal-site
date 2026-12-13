@@ -2,7 +2,6 @@
 import type { SidebarContent } from '../i18n/content';
 import { sidebar } from '../i18n/content';
 import IPodPlayer from './iPodPlayer';
-import VisitorBoard from './VisitorBoard';
 import { MixedText } from './MixedText';
 
 interface Props { content?: SidebarContent; }
@@ -10,28 +9,6 @@ const { content = sidebar.en } = Astro.props;
 ---
 
 <style>
-  .stat-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 7px 0;
-    border-bottom: 1px dashed rgba(180,205,235,0.5);
-    font-family: var(--font-body);
-    font-size: 13px;
-  }
-  .stat-row:last-child { border-bottom: none; }
-  .stat-label { color: var(--ua-text-muted-light); }
-  .stat-value {
-    font-family: var(--font-body);
-    font-size: 11px;
-    color: var(--ua-text-muted);
-    background: rgba(255,255,255,0.6);
-    border: 1px solid rgba(190,210,230,0.6);
-    border-radius: 8px;
-    padding: 1px 8px;
-    box-shadow: inset 0 1px 2px rgba(255,255,255,0.9), 0 1px 2px rgba(100,140,190,0.07);
-  }
-
   .button-gif-wrap {
     display: flex;
     flex-direction: column;
@@ -50,7 +27,7 @@ const { content = sidebar.en } = Astro.props;
 </style>
 
 <!-- NOW PLAYING (iPod nano) -->
-<div class="ua-panel fade-up motion-delay-2">
+<div class="ua-panel fade-up motion-delay-1">
   <div class="ua-toolbar">
     <img src="/images/xbutton.png" alt="" class="ua-xbtn" />
     <span class="ua-toolbar-title">NOW PLAYING</span>
@@ -60,33 +37,11 @@ const { content = sidebar.en } = Astro.props;
   </div>
 </div>
 
-<!-- STATS -->
-<div class="ua-panel fade-up motion-delay-3">
-  <div class="ua-toolbar">
-    <img src="/images/xbutton.png" alt="" class="ua-xbtn" />
-    <span class="ua-toolbar-title">{content.statsTitle}</span>
-  </div>
-  <div style="padding:10px 14px;">
-    {content.stats.map(s => (
-      <div class="stat-row">
-        <span class="stat-label"><MixedText text={s.label} /></span>
-        <span class="stat-value"><MixedText text={s.value} /></span>
-      </div>
-    ))}
-  </div>
-</div>
-
-<!-- VISITORS -->
-<div class="ua-panel fade-up motion-delay-4">
-  <div class="ua-toolbar">
-    <img src="/images/xbutton.png" alt="" class="ua-xbtn" />
-    <span class="ua-toolbar-title">{content.visitors.title}</span>
-  </div>
-  <VisitorBoard content={content.visitors} client:load />
-</div>
+<!-- Panels passed in by the page (UPDATES) sit between the player and the site button -->
+<slot />
 
 <!-- SITE BUTTON -->
-<div class="ua-panel fade-up motion-delay-5">
+<div class="ua-panel fade-up motion-delay-3">
   <div class="ua-toolbar">
     <img src="/images/xbutton.png" alt="" class="ua-xbtn" />
     <span class="ua-toolbar-title">{content.buttonTitle}</span>
