@@ -1,7 +1,19 @@
 {
   "name": "personal-site",
+  "main": "worker/index.ts",
   "compatibility_date": "2025-01-01",
   "assets": {
-    "directory": "./dist"
-  }
+    "directory": "./dist",
+    // Only the visitor API runs the Worker; every other path stays a free static asset.
+    "run_worker_first": ["/api/*"]
+  },
+  // No database_id: `wrangler deploy` provisions the database on first deploy.
+  // Then apply the schema with `npm run db:migrate`.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "personal-site-visitors",
+      "migrations_dir": "migrations"
+    }
+  ]
 }

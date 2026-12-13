@@ -430,6 +430,7 @@ a:hover { color: var(--ua-link-hover); }
 .motion-delay-2 { --panel-delay: 140ms; }
 .motion-delay-3 { --panel-delay: 210ms; }
 .motion-delay-4 { --panel-delay: 280ms; }
+.motion-delay-5 { --panel-delay: 350ms; }
 
 [data-page-navigation] .fade-up {
   animation: none;
@@ -497,3 +498,95 @@ a:hover { color: var(--ua-link-hover); }
   background: linear-gradient(90deg, #6aabf0, #a8d4ff);
   box-shadow: 0 0 6px rgba(106,171,240,0.5);
 }
+
+/* ===== VISITOR BOARD ===== */
+.vb {
+  padding: 10px 14px 12px;
+  font-family: var(--font-body);
+}
+.vb-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 7px 0;
+  border-bottom: 1px dashed rgba(180,205,235,0.5);
+  font-size: 13px;
+}
+.vb-label { color: var(--ua-text-muted-light); }
+.vb-value {
+  font-size: 11px;
+  color: var(--ua-text-muted);
+  background: rgba(255,255,255,0.6);
+  border: 1px solid rgba(190,210,230,0.6);
+  border-radius: 8px;
+  padding: 1px 8px;
+  box-shadow: inset 0 1px 2px rgba(255,255,255,0.9), 0 1px 2px rgba(100,140,190,0.07);
+}
+.vb-section {
+  font-size: 11px;
+  color: var(--ua-text-muted-light);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin: 12px 0 6px;
+}
+.vb-list { list-style: none; }
+.vb-country {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  column-gap: 8px;
+  row-gap: 4px;
+  padding: 5px 0;
+  font-size: 12px;
+}
+.vb-code {
+  display: inline-block;
+  min-width: 26px;
+  padding: 1px 4px;
+  border-radius: 5px;
+  border: 1px solid rgba(180,210,235,0.7);
+  background: linear-gradient(180deg, #ffffff, #edf3fa);
+  color: #6a9fd8;
+  font-family: var(--font-forced-square);
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-align: center;
+  line-height: 1.4;
+}
+.vb-name {
+  color: var(--ua-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.vb-count { font-size: 11px; color: var(--ua-text-muted-light); }
+.vb-bar {
+  grid-column: 1 / -1;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border: none;
+  border-radius: 4px;
+  background: rgba(140,170,210,0.18);
+  box-shadow: inset 0 1px 2px rgba(100,140,190,0.2);
+  overflow: hidden;
+}
+.vb-bar::-webkit-progress-bar { background: transparent; }
+.vb-bar::-webkit-progress-value {
+  border-radius: 4px;
+  background: linear-gradient(90deg, #6aabf0, #a8d4ff);
+}
+.vb-bar::-moz-progress-bar {
+  border-radius: 4px;
+  background: linear-gradient(90deg, #6aabf0, #a8d4ff);
+}
+.vb-from,
+.vb-status {
+  margin-top: 10px;
+  font-size: 11px;
+  color: var(--ua-text-muted-light);
+  text-align: center;
+  line-height: 1.6;
+}
+.vb-from .vb-code { font-size: 10px; }

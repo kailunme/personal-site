@@ -8,14 +8,18 @@ Built with Astro (Islands architecture) and deployed on Cloudflare Workers.
 - **Framework:** Astro 7 + React 19 (React Islands for interactive components only)
 - **Styling:** Tailwind CSS v4 with oklch design tokens
 - **i18n:** Three locales — English (`/`), Chinese (`/zh/`), Japanese (`/ja/`)
-- **Deployment:** Cloudflare Workers via Wrangler
+- **Deployment:** Cloudflare Workers via Wrangler (static assets + a small `/api/*` Worker with D1)
 
 ## Commands
 - `npm run dev` — Start dev server
 - `npm run build` — Production build
 - `npm run check` — astro check + tsc
 - `npm test` — `node --test tests/*.test.mjs`; single file: `node --test tests/backgroundVideo.test.mjs`
-- Deploy: `npm run build` then `npx wrangler deploy` (Wrangler serves `./dist` as static assets only — no Worker script, no SSR)
+- Deploy: `npm run build` then `npx wrangler deploy`, then `npm run db:migrate` whenever `migrations/` changes.
+  Wrangler serves `./dist` as static assets; only `/api/*` runs `worker/index.ts` (`run_worker_first`). No SSR.
+  The D1 database `personal-site-visitors` has no `database_id` in `wrangler.jsonc`: Wrangler provisions it on deploy.
+- `npm run dev:worker` — build, migrate the local D1, then `wrangler dev` (needed to exercise `/api/*`;
+  under plain `npm run dev` the visitor panel shows its offline state)
 - Node version is pinned in `.nvmrc`
 
 Tests have no TS loader: each test reads a `src/lib/*.ts` file, transpiles it with
@@ -36,10 +40,12 @@ src/
   components/       # .astro (static) + .tsx (React islands)
   i18n/             # content.ts — all locale strings and content types (Locale, NavContent, ...)
   layouts/          # Layout.astro — base HTML shell
-  lib/              # utils.ts (cn()), backgroundVideo.ts, pageTransitions.ts, mixedTypography.ts
+  lib/              # utils.ts (cn()), backgroundVideo.ts, pageTransitions.ts, mixedTypography.ts, visitorStats.ts
   pages/            # index.astro, zh/index.astro, ja/index.astro, links.astro
   styles/           # globals.css + Tailwind tokens
 tests/              # node:test suites for src/lib
+worker/             # index.ts — Cloudflare Worker for /api/visit and /api/stats
+migrations/         # D1 schema (daily_country_visits, country_totals)
 public/
   audio/            # MP3s for iPod player
   fonts/            # Custom fonts (zpix, spaceage, BRAILLE1, etc.)
@@ -50,7 +56,7 @@ public/
 
 ## Key Patterns
 - **Static vs. interactive:** Most components are `.astro` files. Only components needing
-  client-side interactivity are `.tsx` React Islands: `iPodPlayer`, `SynthPanel`.
+  client-side interactivity are `.tsx` React Islands: `iPodPlayer`, `SynthPanel`, `VisitorBoard`.
   `MixedText.tsx` is rendered server-side (no `client:` directive) and is not an island.
 - **i18n:** All user-facing strings live in `src/i18n/content.ts`. Each locale page imports
   and passes the relevant content to components via props — no runtime locale detection.
@@ -76,3 +82,11 @@ public/
   `body[data-lang]` from the URL.
 - The page fade is defined once in `src/lib/pageTransitions.ts` (keyframes `page-soft-in/out` live in
   `globals.css`) and applied via `transition:animate={pageTransition}` on `.site-grid`.
+
+## Visitor Stats
+- `src/lib/visitorStats.ts` is shared by the Worker and the `VisitorBoard` island (right column, after STATS).
+- The Layout script calls `loadVisitorStats()` once per full load, so a visit is counted on any entry page.
+  Each browser POSTs `/api/visit` at most once per UTC day (localStorage `visitor-counted-day`); other loads
+  GET `/api/stats`. Results are cached in memory for 60s, so ClientRouter page swaps don't refetch.
+- The Worker stores only the country from `request.cf.country`, never IPs. Each visit writes 2 rows
+  (daily + all-time totals). Bots are skipped by user-agent, and cross-origin POSTs are rejected.

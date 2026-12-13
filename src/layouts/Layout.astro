@@ -37,6 +37,10 @@ const {
   </body>
   <script>
     import { restoreBackgroundPlayback } from '../lib/backgroundVideo';
+    import { loadVisitorStats } from '../lib/visitorStats';
+
+    // Count the visit on whichever page the visitor lands on (once per UTC day).
+    void loadVisitorStats();
 
     let preserveScroll = false;
     let savedScroll: { left: number; top: number } | undefined;

@@ -2,6 +2,7 @@
 import type { SidebarContent } from '../i18n/content';
 import { sidebar } from '../i18n/content';
 import IPodPlayer from './iPodPlayer';
+import VisitorBoard from './VisitorBoard';
 import { MixedText } from './MixedText';
 
 interface Props { content?: SidebarContent; }
@@ -75,8 +76,17 @@ const { content = sidebar.en } = Astro.props;
   </div>
 </div>
 
-<!-- SITE BUTTON -->
+<!-- VISITORS -->
 <div class="ua-panel fade-up motion-delay-4">
+  <div class="ua-toolbar">
+    <img src="/images/xbutton.png" alt="" class="ua-xbtn" />
+    <span class="ua-toolbar-title">{content.visitors.title}</span>
+  </div>
+  <VisitorBoard content={content.visitors} client:load />
+</div>
+
+<!-- SITE BUTTON -->
+<div class="ua-panel fade-up motion-delay-5">
   <div class="ua-toolbar">
     <img src="/images/xbutton.png" alt="" class="ua-xbtn" />
     <span class="ua-toolbar-title">{content.buttonTitle}</span>
