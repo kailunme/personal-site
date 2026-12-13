@@ -957,7 +957,8 @@ a:hover { color: var(--ua-link-hover); }
   color: var(--ua-text-muted);
 }
 .radar-status-delta {
-  color: var(--ua-link-hover);
+  /* Same blue as the "under construction" notice in the main column */
+  color: #74a4db;
 }
 
 @keyframes radar-sweep {
