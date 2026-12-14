@@ -192,7 +192,7 @@ export const nav: Record<Locale, NavContent> = {
       { label: 'ABOUT',    href: '/about' },
       { label: 'PROJECTS', href: '/projects' },
       { label: 'BLOG',     href: '/blog' },
-      { label: 'LINKS',    href: '/links' },
+      { label: 'LINKS',    href: '/links/' },
     ],
   },
   zh: {
@@ -202,7 +202,7 @@ export const nav: Record<Locale, NavContent> = {
       { label: 'ABOUT',    href: '/zh/about' },
       { label: 'PROJECTS', href: '/zh/projects' },
       { label: 'BLOG',     href: '/zh/blog' },
-      { label: 'LINKS',    href: '/links' },
+      { label: 'LINKS',    href: '/links/' },
     ],
   },
   ja: {
@@ -212,7 +212,7 @@ export const nav: Record<Locale, NavContent> = {
       { label: 'ABOUT',    href: '/ja/about' },
       { label: 'PROJECTS', href: '/ja/projects' },
       { label: 'BLOG',     href: '/ja/blog' },
-      { label: 'LINKS',    href: '/links' },
+      { label: 'LINKS',    href: '/links/' },
     ],
   },
 };
