@@ -36,14 +36,6 @@ const { content = sidebar.en } = Astro.props;
   .site-button-toggle img[hidden] { display: none; }
 </style>
 
-<script>
-  // Delegated on document so it keeps working after ClientRouter swaps in a new sidebar.
-  document.addEventListener('click', (event) => {
-    const toggle = (event.target as Element | null)?.closest('.site-button-toggle');
-    if (!toggle) return;
-    toggle.querySelectorAll('img').forEach((img) => { img.hidden = !img.hidden; });
-  });
-</script>
 
 <!-- NOW PLAYING (iPod nano) -->
 <div class="ua-panel fade-up motion-delay-1">
@@ -78,3 +70,14 @@ const { content = sidebar.en } = Astro.props;
     </span>
   </div>
 </div>
+
+<script>
+  // Kept at the end of the component: Astro emits the script where it is written, and a script
+  // between two panels would break the `.ua-panel + .ua-panel` spacing in the right column.
+  // Delegated on document so it keeps working after ClientRouter swaps in a new sidebar.
+  document.addEventListener('click', (event) => {
+    const toggle = (event.target as Element | null)?.closest('.site-button-toggle');
+    if (!toggle) return;
+    toggle.querySelectorAll('img').forEach((img) => { img.hidden = !img.hidden; });
+  });
+</script>
