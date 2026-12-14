@@ -282,22 +282,22 @@ export const main: Record<Locale, MainContent> = {
 
 export const updates: Record<Locale, Update[]> = {
   en: [
-    { date: '2026-07-08', text: 'launched new personal site on Astro' },
-    { date: '2026-06-30', text: 'published ascii-forge v2.0 on crates.io' },
-    { date: '2026-06-15', text: 'added WebGL renderer to neural-canvas' },
-    { date: '2026-05-20', text: 'moved hosting to Cloudflare Pages' },
+    { date: '2026-12-13', text: 'added RADAR: a dot-matrix world map of visits' },
+    { date: '2026-08-04', text: 'launched the links page' },
+    { date: '2026-07-11', text: 'added an iPod music player' },
+    { date: '2026-07-09', text: 'launched the new site on Astro, in English, Chinese and Japanese' },
   ],
   zh: [
-    { date: '2026-07-08', text: '基于 Astro 的新版个人网站正式上线' },
-    { date: '2026-06-30', text: 'ascii-forge v2.0 发布至 crates.io' },
-    { date: '2026-06-15', text: '为 neural-canvas 添加 WebGL 渲染器' },
-    { date: '2026-05-20', text: '将网站托管迁移至 Cloudflare Pages' },
+    { date: '2026-12-13', text: '新增 RADAR 面板，用点阵世界地图展示访问量' },
+    { date: '2026-08-04', text: '上线 Links 书签页' },
+    { date: '2026-07-11', text: '新增 iPod 音乐播放器' },
+    { date: '2026-07-09', text: '基于 Astro 的新版个人网站上线，支持中英日三语' },
   ],
   ja: [
-    { date: '2026-07-08', text: 'Astro で新しい個人サイトを公開しました' },
-    { date: '2026-06-30', text: 'ascii-forge v2.0 を crates.io で公開' },
-    { date: '2026-06-15', text: 'neural-canvas に WebGL レンダラーを追加' },
-    { date: '2026-05-20', text: 'ホスティングを Cloudflare Pages に移行' },
+    { date: '2026-12-13', text: 'RADAR を追加：ドットの世界地図で訪問数を表示' },
+    { date: '2026-08-04', text: 'リンク集ページを公開' },
+    { date: '2026-07-11', text: 'iPod 音楽プレーヤーを追加' },
+    { date: '2026-07-09', text: 'Astro で新サイトを公開、日英中の3言語に対応' },
   ],
 };
 
