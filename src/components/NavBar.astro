@@ -88,6 +88,9 @@ const { content = nav.en } = Astro.props;
 
   .nav-item:hover::before { background: #6aabf0; }
 
+  /* Sections not built yet: looks and hovers like a link, but is plain text with no target. */
+  .nav-item.disabled { cursor: pointer; }
+
   .nav-item.active {
     color: #4a8fd4;
   }
@@ -150,7 +153,9 @@ const { content = nav.en } = Astro.props;
   </div>
 
   <nav class="navbar-nav">
-    {content.links.map(link => (
+    {content.links.map(link => link.disabled ? (
+      <span class="nav-item disabled" aria-disabled="true">{link.label}</span>
+    ) : (
       <a href={link.href} class={`nav-item${link.active ? ' active' : ''}`}>
         {link.label}
       </a>

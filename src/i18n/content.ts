@@ -19,7 +19,8 @@ export interface LinksContent {
 
 export interface NavContent {
   handle: string;
-  links: { label: string; href: string; active?: boolean }[];
+  /** `disabled` renders the item as plain text, for sections that are not built yet. */
+  links: { label: string; href: string; active?: boolean; disabled?: boolean }[];
 }
 
 export interface Project {
@@ -189,9 +190,9 @@ export const nav: Record<Locale, NavContent> = {
     handle: '@kailun.me',
     links: [
       { label: 'HOME',     href: '/',        active: true },
-      { label: 'ABOUT',    href: '/about' },
-      { label: 'PROJECTS', href: '/projects' },
-      { label: 'BLOG',     href: '/blog' },
+      { label: 'ABOUT',    href: '/about', disabled: true },
+      { label: 'PROJECTS', href: '/projects', disabled: true },
+      { label: 'BLOG',     href: '/blog', disabled: true },
       { label: 'LINKS',    href: '/links/' },
     ],
   },
@@ -199,9 +200,9 @@ export const nav: Record<Locale, NavContent> = {
     handle: '@kailun.me',
     links: [
       { label: 'HOME',     href: '/zh/',        active: true },
-      { label: 'ABOUT',    href: '/zh/about' },
-      { label: 'PROJECTS', href: '/zh/projects' },
-      { label: 'BLOG',     href: '/zh/blog' },
+      { label: 'ABOUT',    href: '/zh/about', disabled: true },
+      { label: 'PROJECTS', href: '/zh/projects', disabled: true },
+      { label: 'BLOG',     href: '/zh/blog', disabled: true },
       { label: 'LINKS',    href: '/links/' },
     ],
   },
@@ -209,9 +210,9 @@ export const nav: Record<Locale, NavContent> = {
     handle: '@kailun.me',
     links: [
       { label: 'HOME',     href: '/ja/',        active: true },
-      { label: 'ABOUT',    href: '/ja/about' },
-      { label: 'PROJECTS', href: '/ja/projects' },
-      { label: 'BLOG',     href: '/ja/blog' },
+      { label: 'ABOUT',    href: '/ja/about', disabled: true },
+      { label: 'PROJECTS', href: '/ja/projects', disabled: true },
+      { label: 'BLOG',     href: '/ja/blog', disabled: true },
       { label: 'LINKS',    href: '/links/' },
     ],
   },
