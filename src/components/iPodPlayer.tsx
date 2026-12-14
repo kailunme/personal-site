@@ -1,11 +1,13 @@
 import { useState, useEffect, useRef } from 'react';
 import { MixedText } from './MixedText';
 
+// Files in public/audio are loudness-normalized (about -15 LUFS) by scripts/normalize-audio.mjs
+// from the originals in audio-src/, so every track plays at the same level on every device.
 const PLAYLIST = [
-  { title: "Fear",    artist: "alyzea",  src: "/audio/Fear.mp3" },
-  { title: "New You", artist: "Xploshi", src: "/audio/New You.mp3" },
-  { title: "alyzea channel", artist: "alyzea", src: "/audio/alyzea - alyzea channel.mp3" },
-  { title: "Aquatic Ambience (Piano Instrumental)", artist: "Max Emanuel", src: "/audio/Max Emanuel - Aquatic Ambience (Piano Instrumental).mp3" },
+  { title: "Fear",    artist: "alyzea",  src: "/audio/Fear.m4a" },
+  { title: "New You", artist: "Xploshi", src: "/audio/New You.m4a" },
+  { title: "alyzea channel", artist: "alyzea", src: "/audio/alyzea - alyzea channel.m4a" },
+  { title: "Aquatic Ambience (Piano Instrumental)", artist: "Max Emanuel", src: "/audio/Max Emanuel - Aquatic Ambience (Piano Instrumental).m4a" },
 ];
 
 interface Props { title?: string; artist?: string; }

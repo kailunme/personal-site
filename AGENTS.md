@@ -52,8 +52,10 @@ tests/              # node:test suites for src/lib
 worker/             # index.ts — Cloudflare Worker for /api/visit and /api/stats
 migrations/         # D1 schema (daily_country_visits, country_totals)
 scripts/            # generate-world-dots.mjs — regenerates src/lib/worldDots.ts
+                    # normalize-audio.mjs — loudness-normalizes iPod tracks (macOS, afconvert)
+audio-src/          # original audio for the iPod (not deployed); encode from these
 public/
-  audio/            # MP3s for iPod player
+  audio/            # loudness-normalized .m4a files for the iPod player (generated)
   fonts/            # Custom fonts (zpix, spaceage, BRAILLE1, etc.)
   images/           # Site images and GIFs
   videos/           # background.mp4 (looping background)
@@ -81,6 +83,14 @@ public/
 - `site: 'https://kailun.me'` in `astro.config.mjs` feeds canonical URLs and `@astrojs/sitemap`
   (`/sitemap-index.xml`, with i18n alternates). `public/robots.txt` only adds the `Sitemap:` line; Cloudflare's
   managed robots.txt supplies the crawler rules.
+
+## iPod Audio
+- The playlist is `PLAYLIST` in `src/components/iPodPlayer.tsx`. Every track is baked to about -15 LUFS so all
+  songs play at the same level; volume is not adjusted at runtime, because iOS Safari ignores
+  `HTMLMediaElement.volume`.
+- To add a song: put the original in `audio-src/`, run `node scripts/normalize-audio.mjs "audio-src/<file>"`
+  (writes `public/audio/<name>.m4a` and prints loudness before/after), then add it to `PLAYLIST`.
+  Always encode from the original, never from a previous `.m4a`.
 
 ## Page Navigation & Persistence
 - `Layout.astro` mounts Astro's `<ClientRouter />`, so every page change is a view transition, not a
