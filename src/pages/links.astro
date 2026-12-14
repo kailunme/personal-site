@@ -1,7 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import LinksPage from '../components/LinksPage.astro';
-import { linksData, nav } from '../i18n/content';
+import { linksData, linksMeta, nav } from '../i18n/content';
 
 const navContent = {
   ...nav.en,
@@ -9,7 +9,7 @@ const navContent = {
 };
 ---
 
-<Layout title="links — kai">
+<Layout title={linksMeta.title} description={linksMeta.description}>
   <div class="bg-video-container" transition:persist="bg-video">
     <video id="bg-video" autoplay muted loop playsinline class="bg-video">
       <source src="/videos/background.mp4" type="video/mp4" />

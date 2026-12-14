@@ -1,27 +1,40 @@
 ---
 import '../styles/globals.css';
 import { ClientRouter } from 'astro:transitions';
+import { siteMeta, type Locale } from '../i18n/content';
 
 interface Props {
   title?: string;
   description?: string;
-  lang?: string;
+  lang?: Locale;
 }
 
-const {
-  title = 'kai',
-  description = 'A digital space blending the digital with the organic.',
-  lang,
-} = Astro.props;
+const { lang = 'en' } = Astro.props;
+const { title = siteMeta[lang].title, description = siteMeta[lang].description } = Astro.props;
+
+// BCP 47 tags for <html lang> and hreflang; body[data-lang] keeps the short locale key.
+const langTags: Record<Locale, string> = { en: 'en', zh: 'zh-CN', ja: 'ja' };
+// The three index pages are translations of each other; /links has no translations.
+const localePaths: Record<Locale, string> = { en: '/', zh: '/zh/', ja: '/ja/' };
+const isLocaleHome = Object.values(localePaths).includes(Astro.url.pathname);
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const alternates = (Object.keys(localePaths) as Locale[]).map(locale => ({
+  hreflang: langTags[locale],
+  href: new URL(localePaths[locale], Astro.site).href,
+}));
 ---
 
 <!doctype html>
-<html lang="en" transition:animate="none">
+<html lang={langTags[lang]} transition:animate="none">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
     <title>{title}</title>
+    <link rel="canonical" href={canonical.href} />
+    {isLocaleHome && alternates.map(a => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
+    {isLocaleHome && <link rel="alternate" hreflang="x-default" href={new URL('/', Astro.site).href} />}
+    <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="icon" href="/seo/favicon.ico" />
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -32,7 +45,7 @@ const {
     />
     <ClientRouter fallback="swap" />
   </head>
-  <body class="ua-body" data-lang={lang}>
+  <body class="ua-body" data-lang={lang === 'en' ? undefined : lang}>
     <slot />
   </body>
   <script>

@@ -74,6 +74,14 @@ public/
   letters/digits inside CJK text are wrapped in `.mixed-latin` spans — use `MixedText` for plain
   strings and `formatMixedTypographyHtml()` for trusted HTML rendered with `set:html`.
 
+## SEO
+- Page `<title>` and meta description come from `siteMeta` (per locale) and `linksMeta` in content.ts; one English
+  title is shared by all three locales. `Layout.astro` takes `lang` as a `Locale` and sets `<html lang>`
+  (`en` / `zh-CN` / `ja`), a canonical URL, and hreflang alternates on the three index pages only.
+- `site: 'https://kailun.me'` in `astro.config.mjs` feeds canonical URLs and `@astrojs/sitemap`
+  (`/sitemap-index.xml`, with i18n alternates). `public/robots.txt` only adds the `Sitemap:` line; Cloudflare's
+  managed robots.txt supplies the crawler rules.
+
 ## Page Navigation & Persistence
 - `Layout.astro` mounts Astro's `<ClientRouter />`, so every page change is a view transition, not a
   full reload. Client code that must re-run per page listens to `astro:page-load` / `astro:after-swap`,

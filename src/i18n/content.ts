@@ -354,3 +354,35 @@ export const visitors: Record<Locale, VisitorContent> = {
     unavailable: 'レーダーはオフラインです',
   },
 };
+
+/** The <title> and meta description of a page, rendered by Layout.astro. */
+export interface PageMeta {
+  title: string;
+  description: string;
+}
+
+/** One title for all three locales; the description is translated. */
+const siteTitle = "kailun.me — kai's corner of the web";
+
+export const siteMeta: Record<Locale, PageMeta> = {
+  en: {
+    title: siteTitle,
+    description:
+      'Kai (kailun) — a software engineer exploring systems programming, generative art and early-internet aesthetics. Projects, writing and things collected from the web.',
+  },
+  zh: {
+    title: siteTitle,
+    description:
+      'Kai（kailun）的个人网站。软件工程师，着迷于系统编程、生成艺术与早期互联网美学。这里分享项目、文章，以及我在网上收集的东西。',
+  },
+  ja: {
+    title: siteTitle,
+    description:
+      'Kai（kailun）の個人サイト。システムプログラミング、ジェネラティブアート、初期インターネットの美学に惹かれるソフトウェアエンジニア。プロジェクトや文章、ウェブで集めたものを共有しています。',
+  },
+};
+
+export const linksMeta: PageMeta = {
+  title: 'links — kailun.me',
+  description: "Kai's bookmarks — tools, references and favourite corners of the web, collected at kailun.me.",
+};
