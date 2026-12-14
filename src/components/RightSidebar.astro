@@ -24,7 +24,26 @@ const { content = sidebar.en } = Astro.props;
     box-shadow: 0 2px 8px rgba(100,140,190,0.18), 0 1px 2px rgba(100,140,190,0.1);
   }
   .site-button-img:hover { opacity: 1; }
+  /* Two site buttons share one slot; a click swaps which one shows. */
+  .site-button-toggle {
+    display: block;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    line-height: 0;
+  }
+  .site-button-toggle img[hidden] { display: none; }
 </style>
+
+<script>
+  // Delegated on document so it keeps working after ClientRouter swaps in a new sidebar.
+  document.addEventListener('click', (event) => {
+    const toggle = (event.target as Element | null)?.closest('.site-button-toggle');
+    if (!toggle) return;
+    toggle.querySelectorAll('img').forEach((img) => { img.hidden = !img.hidden; });
+  });
+</script>
 
 <!-- NOW PLAYING (iPod nano) -->
 <div class="ua-panel fade-up motion-delay-1">
@@ -47,7 +66,10 @@ const { content = sidebar.en } = Astro.props;
     <span class="ua-toolbar-title">{content.buttonTitle}</span>
   </div>
   <div class="button-gif-wrap">
-    <img src="/images/UnicodeAngelButton.gif" alt="unicodeangel" class="site-button-img" />
+    <button type="button" class="site-button-toggle">
+      <img src="/images/kai-button.gif" alt="kailun.me" width="88" height="31" class="site-button-img" />
+      <img src="/images/kailun-button.gif" alt="kailun.me" width="88" height="31" class="site-button-img" hidden />
+    </button>
     <span style="font-family:var(--font-body);font-size:10px;color:var(--ua-text-muted-light);opacity:0.7;text-align:center;line-height:1.5;">
       <MixedText text="Inspired by " /> <a href="https://unicodeangel.neocities.org" target="_blank" style="color:inherit;text-decoration:underline;text-underline-offset:2px;"><MixedText text="unicodeangel" /></a>
     </span>
