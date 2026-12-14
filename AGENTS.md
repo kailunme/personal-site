@@ -83,6 +83,9 @@ public/
 - `site: 'https://kailun.me'` in `astro.config.mjs` feeds canonical URLs and `@astrojs/sitemap`
   (`/sitemap-index.xml`, with i18n alternates). `public/robots.txt` only adds the `Sitemap:` line; Cloudflare's
   managed robots.txt supplies the crawler rules.
+- Site icon: a pixel blue sparkle. `favicon.ico` holds a 16px and a 32px drawing plus a 64px copy of the 32px one;
+  `apple-touch-icon.png` (180px) is the 32px drawing scaled ×4 on a pale tile. Larger sizes are always the 32px
+  pixels scaled up with nearest-neighbour, never a smoother redraw, so there is deliberately no SVG icon.
 
 ## iPod Audio
 - The playlist is `PLAYLIST` in `src/components/iPodPlayer.tsx`. Every track is baked to about -15 LUFS so all

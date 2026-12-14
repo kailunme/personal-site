@@ -36,6 +36,7 @@ const alternates = (Object.keys(localePaths) as Locale[]).map(locale => ({
     {isLocaleHome && <link rel="alternate" hreflang="x-default" href={new URL('/', Astro.site).href} />}
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="icon" href="/seo/favicon.ico" />
+    <link rel="apple-touch-icon" href="/seo/apple-touch-icon.png" />
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
