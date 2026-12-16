@@ -86,7 +86,9 @@ public/
 - Site icon: the glossy blue ball from the RADAR map, deliberately smooth rather than pixel art. It fills 80% of the
   canvas and uses the `radar-marker-fill` gradient with a whiter highlight (`#ffffff` 0%, `#fbfdff` 13%, `#8ec4f6` 50%,
   `#4a8fd4` 100%; centre 35% 30%, radius 75%). `favicon.ico` holds 16, 32, 48 and 64px, each rendered at its own size;
-  `apple-touch-icon.png` (180px) is the same ball on a pale tile.
+  `apple-touch-icon.png` (180px) is the same ball on a pale tile with
+  transparent rounded corners (radius 36px) baked in: Safari's suggestion cards show the file unmasked, and the radius
+  stays inside the iOS home-screen mask so no dark corners show there.
 
 ## iPod Audio
 - The playlist is `PLAYLIST` in `src/components/iPodPlayer.tsx`. Every track is baked to about -15 LUFS so all
